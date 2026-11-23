@@ -1,4 +1,5 @@
-"""Build the note from the approved title template; requires python-docx."""
+"""Build the note, including native Word equations; see requirements-docs.txt."""
+import argparse
 from pathlib import Path
 import re
 
@@ -8,6 +9,11 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Cm, Pt
+from word_math import add_inline, add_display
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--output', type=Path, help='Optional output path, e.g. when the original is open in Word')
+args = parser.parse_args()
 
 ROOT = Path(__file__).resolve().parents[1]
 source = ROOT / 'docs/Пояснювальна записка.md'
@@ -89,7 +95,10 @@ for line in text.splitlines():
         continue
     if line == '## АНОТАЦІЯ':
         in_contents = False
-    if line.startswith('# '):
+    display = re.fullmatch(r'\$\$(.*?)\$\$(?:\s*(\([\d.]+\)))?', line)
+    if display:
+        add_display(document, display.group(1), display.group(2))
+    elif line.startswith('# '):
         p = document.add_heading(line[2:], level=0)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     elif line.startswith('## '):
@@ -101,14 +110,19 @@ for line in text.splitlines():
     elif line.startswith('### '):
         document.add_heading(line[4:], level=2)
     elif line.startswith('- '):
-        document.add_paragraph(line[2:], style='List Bullet')
+        add_inline(document.add_paragraph(style='List Bullet'), line[2:])
     else:
-        p = document.add_paragraph(line)
+        p = document.add_paragraph()
+        add_inline(p, line)
         p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
         if re.match(r'^\d+\. ', line):
             p.paragraph_format.first_line_indent = Cm(0)
 
-target = source.with_suffix('.docx')
+target = args.output or source.with_suffix('.docx')
+math_properties = OxmlElement('m:mathPr')
+math_font = OxmlElement('m:mathFont'); math_font.set(qn('m:val'), 'Cambria Math')
+math_properties.append(math_font)
+document.settings.element.append(math_properties)
 update = OxmlElement('w:updateFields')
 update.set(qn('w:val'), 'false')
 document.settings.element.append(update)
