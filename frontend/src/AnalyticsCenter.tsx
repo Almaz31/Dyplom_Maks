@@ -112,11 +112,7 @@ export default function AnalyticsCenter({
     "a_test_months",
     () => +(new URLSearchParams(location.search).get("a_test_months") || 24),
   );
-  const [method, setMethod] = useQueryState("a_model", () =>
-    new URLSearchParams(location.search).get("a_model") === "naive"
-      ? "naive"
-      : "trend",
-  );
+  const method = "arima";
   const [catalog, setCatalog] = useQueryState(
     "a_catalog",
     () =>
@@ -602,14 +598,9 @@ export default function AnalyticsCenter({
                         <select
                           aria-label="Аналітична модель"
                           value={method}
-                          onChange={(e) => setMethod(e.target.value)}
+                          disabled
                         >
-                          <option value="trend">
-                            Сезонна лінійна регресія
-                          </option>
-                          <option value="naive">
-                            Сезонний наївний прогноз
-                          </option>
+                          <option value="arima">ARIMA(1,1,0) з дрейфом</option>
                         </select>
                       </label>
                       <label>
@@ -709,7 +700,6 @@ export default function AnalyticsCenter({
             setLocations(["country:UKR", "country:POL"]);
             setHorizon(12);
             setTestMonths(24);
-            setMethod("trend");
             setFw(0.7);
             setSw(0.3);
             setDisasterType("");

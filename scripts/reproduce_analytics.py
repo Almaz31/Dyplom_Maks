@@ -15,7 +15,7 @@ with TestClient(app) as client:
     report = client.post('/api/analytics/report', json=selection)
     report.raise_for_status()
     report = report.json()
-    prediction = client.post('/api/analytics/forecast', json={**selection, 'horizon': 12, 'test_months': 24, 'method': 'trend'})
+    prediction = client.post('/api/analytics/forecast', json={**selection, 'horizon': 12, 'test_months': 24, 'method': 'arima'})
     prediction.raise_for_status()
     prediction = prediction.json()
 
@@ -51,7 +51,7 @@ NASA POWER / MERRA-2, локальні фактичні місячні знім�
 
 ## Перевірка прогнозу
 
-Модель: окремий лінійний тренд кожного календарного місяця за останніми 20 доступними роками. Початок навчання {prediction['training_start']}, кінець {prediction['training_end']}. Контрольний блок {prediction['test_start']} — {prediction['test_end']}; жодне з цих спостережень не входить у побудову прогнозу контрольного блоку.
+Модель: ARIMA(1,1,0) з дрейфом після вилучення середнього календарного профілю навчальної частини; параметри оцінено умовними найменшими квадратами з обмеженням φ до ±0,98. Початок навчання {prediction['training_start']}, кінець {prediction['training_end']}. Контрольний блок {prediction['test_start']} — {prediction['test_end']}; жодне з цих спостережень не входить у побудову прогнозу контрольного блоку.
 
 - MAE моделі: {prediction['accuracy']['mae']:.6f} °C.
 - RMSE моделі: {prediction['accuracy']['rmse']:.6f} °C.
@@ -59,7 +59,7 @@ NASA POWER / MERRA-2, локальні фактичні місячні знім�
 - RMSE сезонного наївного методу: {prediction['baseline_accuracy']['rmse']:.6f} °C.
 - Перевірено {prediction['accuracy']['n']} місяці.
 
-Менша MAE на цій вибірці належить {'сезонному тренду' if prediction['accuracy']['mae'] < prediction['baseline_accuracy']['mae'] else 'сезонному наївному методу або обидва методи рівні'}. Цей висновок стосується лише зазначених даних і горизонту контрольного блоку.
+Менша MAE на цій вибірці належить {'ARIMA' if prediction['accuracy']['mae'] < prediction['baseline_accuracy']['mae'] else 'сезонному наївному методу або обидва методи рівні'}. Цей висновок стосується лише зазначених даних і горизонту контрольного блоку.
 
 ## Візуалізація й інтерпретація
 

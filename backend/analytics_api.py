@@ -80,7 +80,7 @@ class Comparison(Selection):
 class ForecastSelection(Selection):
     horizon: int = Field(default=12, ge=1, le=36)
     test_months: int = Field(default=24, ge=12, le=60)
-    method: Literal['naive', 'trend'] = 'trend'
+    method: Literal['arima', 'naive', 'trend'] = 'arima'
 
 
 class ExportSelection(ForecastSelection):

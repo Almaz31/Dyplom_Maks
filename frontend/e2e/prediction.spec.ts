@@ -16,7 +16,7 @@ test('header opens compact 2018-trained forecasts and loads selected histories o
  await expect(dialog.locator('.prediction-spinner')).toBeVisible();
  await expect(dialog.getByRole('button',{name:'Передбачаємо…'})).toBeDisabled();
  const firstResponse=await response;
- expect(firstResponse.request().postDataJSON()).toMatchObject({cutoff:2018,compact:true,method:'temporal'});
+ expect(firstResponse.request().postDataJSON()).toMatchObject({cutoff:2018,compact:true,method:'arima'});
  expect((await firstResponse.body()).length).toBeLessThan(750000);
  await expect(dialog.locator('.prediction-values article')).toHaveCount(4);
  await expect(dialog.locator('.prediction-year-table tbody tr')).toHaveCount(8);

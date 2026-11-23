@@ -4,10 +4,10 @@ from backend.prediction import forecast_metric
 from tests.test_api import client
 
 
-def test_linear_forecast_selects_trend_and_never_uses_future_observations():
+def test_arima_preserves_linear_drift_and_never_uses_future_observations():
     series = [{'year': y, 'temperature': 10+.1*(y-1981)} for y in range(1981,2019)]
     result = forecast_metric(series, 'temperature', 2026)
-    assert result['model'] == 'trend'
+    assert result['model'] == 'arima'
     assert result['estimate']['value'] == pytest.approx(14.5)
     assert result['mae'] == pytest.approx(0, abs=1e-10)
     assert result['validation_count'] == 11
@@ -16,10 +16,10 @@ def test_linear_forecast_selects_trend_and_never_uses_future_observations():
     assert [r['year'] for r in result['future']] == list(range(2019,2027))
 
 
-def test_constant_series_uses_baseline_and_physical_bounds():
+def test_arima_handles_constant_series_and_physical_bounds():
     constant = [{'year': y, 'humidity': 75} for y in range(1981,2019)]
     r = forecast_metric(constant, 'humidity', 2026)
-    assert r['model'] == 'mean'
+    assert r['model'] == 'arima'
     assert r['estimate']['value'] == 75
     falling = [{'year': y, 'precipitation': max(0, 400-10*(y-1981))} for y in range(1981,2019)]
     r = forecast_metric(falling, 'precipitation', 2026)
@@ -37,8 +37,8 @@ def test_real_europe_prediction_has_validation_and_separate_history():
     assert data['cutoff'] == 2018 and data['start'] == 1981
     assert data['point_count'] == len(data['points']) == 375
     assert data['country_count'] == 46 and data['grid_degrees'] == 2
-    assert data['training']['train_rows'] == 297000 and data['training']['features'] == 29
-    assert data['training']['selection_targets'] == list(range(2005,2012))
+    assert data['training']['train_rows'] == 375*38*12*4 and data['training']['features'] == 1
+    assert data['training']['selection_targets'] == []
     assert data['training']['calibration_targets'] == [2012,2013,2014]
     assert data['training']['evaluation_targets'] == [2015,2016,2017,2018]
     assert data['source'] == 'NASA POWER / MERRA-2'
@@ -53,7 +53,9 @@ def test_real_europe_prediction_has_validation_and_separate_history():
         trend=model['history']+model['future']
         assert all(b['trend']-a['trend'] == pytest.approx(model['trend_per_year']) for a,b in zip(trend,trend[1:]))
         assert model['estimate']['year'] == 2026
-        assert model['selection_mae'] <= next(c['selection_mae'] for c in model['candidates'] if c['model']=='mean')+1e-8
+        assert model['model'] == 'arima'
+        assert model['selection_mae'] is None
+        assert model['selection_scope'] == 'fixed_arima_order'
         assert model['evaluation_count'] == 4
         assert all(v['year'] <= 2018 for v in model['validation'])
         assert model['estimate']['low'] <= model['estimate']['value'] <= model['estimate']['high']

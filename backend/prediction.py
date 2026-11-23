@@ -1,8 +1,4 @@
-"""Annual weather estimates using only data available through 2018.
-
-Choose a linear trend or a historical mean using rolling-origin validation
-at the requested forecast horizon. No post-2018 observations enter fitting.
-"""
+"""ARIMA weather estimates; legacy baselines retained for historical comparisons."""
 import json
 import math
 import statistics
@@ -26,6 +22,10 @@ def bounded(value, metric):
 
 
 def fit(rows, model):
+    if model == 'arima':
+        from .arima import forecast
+        values = forecast([v for _, v in rows], 12)
+        return lambda year: float(values[year-rows[-1][0]-1])
     if model == 'recent_mean':
         rows = rows[-10:]
     if model == 'recent_trend':
@@ -52,12 +52,16 @@ def forecast_metric(series, metric, target=2026):
                   if 1980 <= r['year'] <= 2018 and r.get(metric) is not None and math.isfinite(float(r[metric])))
     if len(rows) < 30 or rows[-1][0] != 2018 or len({y for y,v in rows}) != len(rows):
         raise ValueError('Потрібно щонайменше 30 повних років із завершенням у 2018 році')
+    if any(b[0]-a[0] != 1 for a, b in zip(rows, rows[1:])):
+        raise ValueError('ARIMA потребує неперервного річного ряду')
     horizon = target-2018
     if not 1 <= horizon <= 12:
         raise ValueError('Оберіть рік 2019–2030')
     lookup = dict(rows)
     scores = {}
     labels = {'mean':'Історичне середнє','trend':'Лінійний тренд','recent_mean':'Середнє останніх 10 років','recent_trend':'Тренд останніх 20 років','damped_trend':'Згасаючий тренд'}
+    from .arima import LABEL
+    labels['arima'] = LABEL
     for model in labels:
         validation = []
         for origin in range(1999, 2019-horizon):
@@ -75,8 +79,7 @@ def forecast_metric(series, metric, target=2026):
         scores[model] = {'mae': statistics.mean(r['absolute_error'] for r in validation),
                          'selection_mae': statistics.mean(r['absolute_error'] for r in selection),
                          'evaluation_mae': statistics.mean(r['absolute_error'] for r in evaluation), 'validation': validation}
-    best = min(score['selection_mae'] for score in scores.values())
-    chosen = next(key for key in scores if scores[key]['selection_mae'] <= best+1e-9*max(1,abs(best)))
+    chosen = 'arima'
     predictor = fit(rows, chosen)
     # An empirical error band, NOT a calibrated probability guarantee.
     future = []
@@ -119,7 +122,7 @@ class PredictionRequest(BaseModel):
     cutoff: Literal[2018,2025] = 2018
     compact: bool = False
     point_id: str | None = None
-    method: Literal['auto','trend','temporal'] = 'auto'
+    method: Literal['arima','auto','trend','temporal'] = 'arima'
 
 
 def create_prediction_router():

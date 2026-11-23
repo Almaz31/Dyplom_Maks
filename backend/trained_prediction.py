@@ -8,14 +8,16 @@ import numpy as np
 from fastapi import HTTPException
 
 from .europe_ml import load_snapshot,load_observed,cube_from,features,physical,period,temporal_forecast,METRICS,LABELS
+from .arima import LABEL
+LABELS = {**LABELS, 'arima': LABEL}
 
 ROOT=Path(__file__).resolve().parents[1]
 ART=ROOT/'samples/europe_models'
 
 
-@lru_cache(maxsize=2)
-def artifacts(cutoff):
-    directory=ART/'updated' if cutoff==2025 else ART
+@lru_cache(maxsize=4)
+def artifacts(cutoff, arima=False):
+    directory=ART/'arima'/str(cutoff) if arima else ART/'updated' if cutoff==2025 else ART
     if not (directory/'report.json').exists():raise HTTPException(503,'Спочатку запустіть скрипт навчання моделей Європи')
     report=json.loads((directory/'report.json').read_text(encoding='utf-8'))
     fingerprint=hashlib.sha256((ROOT/'samples/europe-weather-full.json.gz').read_bytes()).hexdigest()
@@ -29,13 +31,14 @@ def artifacts(cutoff):
 
 
 @lru_cache(maxsize=32)
-def prediction(year,month,cutoff=2018,compact=False,point_id=None,method='auto'):
+def prediction(year,month,cutoff=2018,compact=False,point_id=None,method='arima'):
     if cutoff not in (2018,2025) or not cutoff<year<=2030:raise HTTPException(422,'Рік прогнозу має бути пізнішим за кінець навчання')
-    data,report,arrays=artifacts(cutoff);points=data['points'];h=year-cutoff;index=(h-1)*13+month
+    arima = method in ('arima', 'auto')
+    data,report,arrays=artifacts(cutoff, arima);points=data['points'];h=year-cutoff;index=(h-1)*13+month
     targets=report['validation_targets'];test_indices=[targets.index(t) for t in report['evaluation_targets']];cal_indices=[targets.index(t) for t in report['calibration_targets']]
     observations=load_observed() if not compact and (ROOT/'samples/europe-weather-observed.json.gz').exists() else None
     score=report['scores'][index];weights=np.asarray([p['weight'] for p in points]);weights/=weights.sum()
-    names=list(LABELS)
+    names=report.get('model_names', list(LABELS)[:-1])
     forecast_values={};forecast_widths={}
     if method in ('trend','temporal'):
         cube=cube_from(data);ki=names.index(method)
@@ -94,7 +97,7 @@ def prediction(year,month,cutoff=2018,compact=False,point_id=None,method='auto')
                 'evaluation_mae':evaluation,'rmse':candidates[selected]['rmse'],'baseline_evaluation_mae':baseline,
                 'skill_percent':(1-evaluation/baseline)*100 if baseline else None,
                 'selection_mae':meta['selection_mae'],'mae':evaluation,'baseline_mae':baseline,'trend_mae':candidates[1]['evaluation_mae'],
-                'candidates':candidates,'selection_scope':f'user_selected_{method}' if forecast_values else 'all_grid_points',
+                'candidates':candidates,'selection_scope':'fixed_arima_order' if arima else f'user_selected_{method}' if forecast_values else 'all_grid_points',
                 'validation':[{'year':target,'origin':target-h,'absolute_error':abs(float(errors[selected,ti]))} for ti,target in enumerate(targets)],
                 'error_band_label':f'Емпіричний діапазон за {report["calibration_targets"][0]}–{report["calibration_targets"][-1]}; для точки — 80-й процентиль помилок 20 сусідніх точок'}
     if point_id is not None:
@@ -121,5 +124,5 @@ def prediction(year,month,cutoff=2018,compact=False,point_id=None,method='auto')
     return {'year':year,'month':month,'cutoff':cutoff,'start':1981,'point_count':len(points),'country_count':data['country_count'],
             'observation_latest':{k:observations['latest'][k] for k in ('year','month')} if observations else None,
             'grid_degrees':2,'source':data['source'],'regional':regional,'points':result_points,'spatial_method':data['spatial_method'],
-            'training':{k:report[k] for k in ('train_rows','boosting_rows','features','training_end','selection_targets','calibration_targets','evaluation_targets')},
-            'notice':f'Навчання за даними 1981–{cutoff}. Вибір моделі: 2005–2011, спільний для всіх горизонтів; калібрування: {report["calibration_targets"][0]}–{report["calibration_targets"][-1]}; незалежна перевірка: {report["evaluation_targets"][0]}–{report["evaluation_targets"][-1]}. Спостереження 2026 року не входять у навчання або вибір моделі й показані окремо. Не оперативний прогноз погоди: місячні або річні середні не передбачають денні максимуми чи конкретну хвилю спеки. Карта — інтерполяція оцінок сітки 2°, а не додаткові вимірювання. Аномалії відносно 1981–2010.'}
+            'training':{k:report[k] for k in ('train_rows','boosting_rows','features','training_end','selection_targets','calibration_targets','evaluation_targets','model','order','estimator','phi_bounds','drift') if k in report},
+            'notice':f'Навчання за даними 1981–{cutoff}. '+('ARIMA(1,1,0) з дрейфом: фіксований порядок, умовні найменші квадрати; окремий річний ряд кожного календарного місяця. ' if arima else 'Вибір моделі: 2005–2011. ')+f'Калібрування: {report["calibration_targets"][0]}–{report["calibration_targets"][-1]}; незалежна перевірка: {report["evaluation_targets"][0]}–{report["evaluation_targets"][-1]}. Спостереження 2026 року не входять у навчання й показані окремо. Не оперативний прогноз погоди. Карта — інтерполяція оцінок сітки 2°. Аномалії відносно 1981–2010.'}

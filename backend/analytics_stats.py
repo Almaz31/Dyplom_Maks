@@ -171,6 +171,12 @@ def physical(value, metric):
 
 
 def forecast_value(training, target, metric, method):
+    if method == 'arima':
+        from .arima import monthly_forecast
+        lead = month_index(target)-month_index(training[-1]['date'])
+        return physical(float(monthly_forecast(training, metric, lead)[-1]), metric)
+    if method not in ('naive', 'trend'):
+        raise ValueError('Невідомий метод прогнозування')
     same_month = [r for r in training if r['date'][5:] == target[5:] and finite(r.get(metric))]
     if len(same_month) < 3:
         raise ValueError('Потрібні щонайменше три повні роки для кожного місяця')
@@ -181,7 +187,7 @@ def forecast_value(training, target, metric, method):
     return physical(fit['intercept'] + fit['slope']*int(target[:4]), metric)
 
 
-def forecast(rows, metric, horizon=12, test_months=24, method='trend'):
+def forecast(rows, metric, horizon=12, test_months=24, method='arima'):
     if len(rows) < test_months+36 or any(not finite(r.get(metric)) for r in rows):
         raise ValueError('Потрібен неперервний ряд повних місяців: від трьох років навчання плюс перевірочний період')
     if any(month_index(b['date'])-month_index(a['date']) != 1 for a, b in zip(rows, rows[1:])):

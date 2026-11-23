@@ -98,7 +98,7 @@ export default function Prediction({ onClose }: { onClose: () => void }) {
     [year, setYear] = useState(2026),
     [metric, setMetric] = useState<Metric>("temperature"),
     [point, setPoint] = useState("region"),
-    [method, setMethod] = useState("temporal");
+    [method] = useState("arima");
   const [run, setRun] = useState<{
     year: number;
     month: number;
@@ -457,11 +457,9 @@ export default function Prediction({ onClose }: { onClose: () => void }) {
             <select
               aria-label="Модель передбачення"
               value={method}
-              onChange={(e) => setMethod(e.target.value)}
+              disabled
             >
-              <option value="temporal">Тренд і коливання</option>
-              <option value="trend">Лінійний тренд</option>
-              <option value="auto">Автовибір за MAE</option>
+              <option value="arima">ARIMA(1,1,0) з дрейфом</option>
             </select>
           </label>
           <button className="secondary" disabled={!result} onClick={exportCsv}>
