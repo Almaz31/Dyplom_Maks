@@ -21,10 +21,10 @@ export default function StatisticalAnalysis({ data }: { data: Report }) {
   const variables = data.filters.variables;
   const [chosen, setChosen] = useState<[Metric, Metric]>([
     variables[0],
-    variables[1],
+    variables[1] || variables[0],
   ]);
   const x = variables.includes(chosen[0]) ? chosen[0] : variables[0],
-    y = variables.includes(chosen[1]) ? chosen[1] : variables[1];
+    y = variables.includes(chosen[1]) ? chosen[1] : variables[1] || variables[0];
   const fit = data.correlations.find((r) => r.x === x && r.y === y)!;
   const pairs = data.aligned
     .filter((r) => r[x] != null && r[y] != null)
@@ -60,10 +60,10 @@ export default function StatisticalAnalysis({ data }: { data: Report }) {
   return (
     <>
       <Summary
-        title={`${metrics[x].label} та ${metrics[y].label}`}
+        title={variables.length > 1 ? `${metrics[x].label} та ${metrics[y].label}` : `Описова статистика: ${metrics[x].label}`}
         source={`${data.meta.source} · ${data.meta.location} · ${data.filters.start} — ${data.filters.end}`}
       >
-        {direction} Кореляція не доводить причинності.
+        {variables.length > 1 ? `${direction} Кореляція не доводить причинності.` : 'Набір містить один показник: доступні його статистика й розподіл. Для аналізу зв’язку потрібні два різні показники.'}
       </Summary>
       <p className="analysis-status">
         {data.filters.transform === "deseasonalized"
@@ -72,6 +72,7 @@ export default function StatisticalAnalysis({ data }: { data: Report }) {
         Кореляція не доводить причинності. p-значення без моделі часової
         залежності не подаються.
       </p>
+      {variables.length > 1 && <>
       <h3 className="analysis-section-title">Матриця кореляцій Пірсона</h3>
       <p className="analysis-insight">
         Виберіть комірку, щоб змінити пару на діаграмі. Для кожної пари
@@ -186,6 +187,7 @@ export default function StatisticalAnalysis({ data }: { data: Report }) {
           </ComposedChart>
         </ResponsiveContainer>
       </AnalyticalChart>
+      </>}
       <AnalyticalChart
         title={`Розподіл: ${metrics[x].label}`}
         description={`8 рівних інтервалів ${data.filters.transform === "deseasonalized" ? "відхилень від календарних середніх" : "сирих значень"}. ${raw.length} значень. Вихідний діапазон показника: ${format(range)} ${metrics[x].unit}. Викиди позначаються правилом 1,5 IQR у таблиці, без автоматичного вилучення.`}

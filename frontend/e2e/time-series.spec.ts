@@ -27,7 +27,7 @@ test('quota errors explain the limitation and allow selecting local history',asy
  await page.goto('/?page=analytics&analysis=time-series');
  await page.getByRole('button',{name:'Розрахувати розклад',exact:true}).click();
  await expect(page.getByRole('alert')).toContainText('погодинний ліміт');
- await page.getByRole('button',{name:'Обрати локальний період 2000–2025'}).click();
+ await page.getByRole('button',{name:'Обрати період датасету'}).click();
  await expect(page.getByLabel('Початок часового ряду')).toHaveValue('2000-01');
  await expect(page.getByRole('alert')).toHaveCount(0);
 });

@@ -22,8 +22,8 @@ def test_named_cities_resolve_existing_samples_without_coordinate_labels():
     assert all('°' not in place['name'] for place in locations)
     assert any(place['id']=='city:lviv' and 'Львів' in place['name'] for place in locations)
     assert any(place['id']=='city:paris' and 'Париж' in place['name'] for place in locations)
-    city=client.post('/api/analytics/report',json={'location':'city:lviv'}).json()
-    grid=client.post('/api/analytics/report',json={'location':'50:24'}).json()
+    city=client.post('/api/analytics/report',json={'source':'nasa','location':'city:lviv'}).json()
+    grid=client.post('/api/analytics/report',json={'source':'nasa','location':'50:24'}).json()
     assert city['rows']==grid['rows']
     assert city['meta']['location']=='Поблизу міста Львів'
     assert '18 км' in city['meta']['note']
@@ -120,7 +120,8 @@ def test_hazard_scores_missing_severity_and_known_zeros():
 
 def test_real_snapshot_report_comparison_forecast_and_exports():
     sources = client.get('/api/analytics/sources').json()['sources']
-    assert sources[0]['id'] == 'nasa'
+    assert sources[0]['id'] == 'era5'
+    assert any(s['id'] == 'nasa' for s in sources)
     s = dict(source='nasa', location='country:UKR', start='2000-01', end='2025-12')
     response = client.post('/api/analytics/report', json=s)
     assert response.status_code == 200, response.text

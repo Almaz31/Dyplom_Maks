@@ -153,6 +153,8 @@ def residual_acf(values, max_lag=24):
 
 def decompose(rows, metric):
     """Classical 2x12 moving average; split trend-cycle using a linear trend."""
+    if len(rows) < 36:
+        raise ValueError('Для розкладу потрібні щонайменше 36 місяців.')
     values = [r.get(metric) for r in rows]
     n = len(rows)
     smooth = [None] * n

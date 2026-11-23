@@ -35,7 +35,7 @@ test("real climate normals, heatmap, monthly filters, CSV/XLSX/SVG and shareable
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/?page=analytics");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR");
   await page.getByText("Статистика та якість даних", { exact: true }).click();
   await expect(
     page.getByText("Підтверджена 30-річна база 1991–2020.", { exact: false }),
@@ -75,7 +75,7 @@ test("real climate normals, heatmap, monthly filters, CSV/XLSX/SVG and shareable
 test("statistics aligns pairs, selectable matrix and missing normal stays unavailable", async ({
   page,
 }) => {
-  await page.goto("/?page=analytics&a_view=statistics");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=statistics");
   await expect(page.locator(".analysis-matrix tbody tr")).toHaveCount(4);
   await page
     .getByRole("button", { name: "Температура та Опади", exact: true })
@@ -102,7 +102,7 @@ test("forecast is explicit, validates historical test block, exports calculated 
   page.on("request", (r) => {
     if (r.url().endsWith("/api/analytics/forecast")) count++;
   });
-  await page.goto("/?page=analytics&a_view=forecast");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=forecast");
   await expect(
     page.getByRole("button", { name: "Розрахувати", exact: true }),
   ).toBeEnabled();
@@ -130,7 +130,7 @@ test("forecast is explicit, validates historical test block, exports calculated 
 test("comparison and real natural hazard indicator, no unsupported risk claims", async ({
   page,
 }) => {
-  await page.goto("/?page=analytics&a_view=comparison");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=comparison");
   await page.getByRole("button", { name: "Розрахувати", exact: true }).click();
   await expect(
     page.getByText(/Порівнюються 312 однакових/).first(),
@@ -149,7 +149,7 @@ test("comparison and real natural hazard indicator, no unsupported risk claims",
 test("mobile and tablet analytical layouts, API errors do not leave stale charts", async ({
   page,
 }) => {
-  await page.goto("/?page=analytics");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR");
   await expect(page.locator(".analysis-heatmap")).toBeVisible();
   for (const width of [390, 768, 1100]) {
     await page.setViewportSize({ width, height: 900 });
@@ -176,7 +176,7 @@ test("mobile and tablet analytical layouts, API errors do not leave stale charts
 test("personal climate history and methodology are accessible and sourced", async ({
   page,
 }) => {
-  await page.goto("/?page=analytics&a_view=history");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=history");
   await expect(
     page.getByRole("heading", { name: "Історія: Україна" }),
   ).toBeVisible();

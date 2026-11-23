@@ -71,7 +71,7 @@ test("global fields colour land and ocean, change with the metric, and clear on 
 test("territory search selects countries by name and supports keyboard comparison", async ({
   page,
 }) => {
-  await page.goto("/?page=analytics");
+  await page.goto("/?page=analytics&a_source=nasa&a_location=country%3AUKR");
   const search = page.getByRole("combobox", { name: "Аналітична територія" });
   await expect(search).toHaveValue("Україна");
   await search.fill("львів");

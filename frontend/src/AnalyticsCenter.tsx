@@ -25,8 +25,8 @@ import TimeSeriesAnalysis from "./TimeSeriesAnalysis";
 import { useQueryState, updateQuery } from "./navigation";
 
 const defaults: Filters = {
-  source: "nasa",
-  location: "country:UKR",
+  source: "era5",
+  location: "UA-46",
   start: "2000-01",
   end: "2025-12",
   metric: "temperature",
@@ -102,7 +102,7 @@ export default function AnalyticsCenter({
     [notice, setNotice] = useState("");
   const [locations, setLocations] = useQueryState<string[]>(
     "a_locations",
-    () => ["country:UKR", "country:POL"],
+    () => initial().source === "nasa" ? ["country:UKR", "country:POL"] : ["UA-46", "UA-30"],
   );
   const [horizon, setHorizon] = useQueryState(
     "a_horizon",
@@ -260,6 +260,7 @@ export default function AnalyticsCenter({
       start: s.start,
       end: s.end,
       metric: s.variables.includes(old.metric) ? old.metric : s.variables[0],
+      variables: s.variables,
     }));
     setLocations(s.locations.slice(0, 2).map((l) => l.id));
   }
@@ -323,7 +324,7 @@ export default function AnalyticsCenter({
         ))}
         <button aria-current={showTimeSeries ? 'page' : undefined} onClick={()=>setAnalysis('time-series')}>Складові ряду</button>
       </nav>
-      {showTimeSeries ? <TimeSeriesAnalysis/> : <>
+      {showTimeSeries ? <TimeSeriesAnalysis key={source?.id || 'loading'} sources={sources} initialSource={source} initialLocation={filters.location}/> : <>
       {view === "forecast" && (
         <div className="forecast-alternative">
           <p>
@@ -697,7 +698,7 @@ export default function AnalyticsCenter({
           className="secondary"
           onClick={() => {
             setFilters({ ...defaults });
-            setLocations(["country:UKR", "country:POL"]);
+            setLocations(["UA-46", "UA-30"]);
             setHorizon(12);
             setTestMonths(24);
             setFw(0.7);

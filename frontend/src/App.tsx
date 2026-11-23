@@ -214,6 +214,19 @@ export default function App() {
               catalogs={catalogs}
               meta={meta}
               onOpenWeather={openWeather}
+              onAnalyze={(dataset) => navigate("analytics", "ukraine", {
+                analysis: null,
+                ts_source: null, ts_region: null, ts_metric: null, ts_start: null, ts_end: null,
+                a_view: "statistics",
+                a_filters: JSON.stringify({
+                  source: `dataset:${dataset.id}`, location: dataset.report.regions[0],
+                  start: dataset.report.start.slice(0, 7), end: dataset.report.end.slice(0, 7),
+                  metric: dataset.report.variables[0], baseline_start: 1991, baseline_end: 2020,
+                  level: "monthly", rolling: 12, season: "all",
+                  variables: dataset.report.variables, transform: "raw",
+                }),
+                a_locations: JSON.stringify(dataset.report.regions.slice(0, 2)),
+              })}
               onOpenCatalog={(id) =>
                 navigate("disasters", "ukraine", {
                   d_catalog: id,

@@ -49,8 +49,8 @@ def nasa():
 
 
 class Selection(BaseModel):
-    source: str = Field(default='nasa', max_length=100)
-    location: str = Field(default='country:UKR', max_length=100)
+    source: str = Field(default='era5', max_length=100)
+    location: str = Field(default='UA-46', max_length=100)
     start: str = Field(default='2000-01', pattern=r'^\d{4}-(0[1-9]|1[0-2])$')
     end: str = Field(default='2025-12', pattern=r'^\d{4}-(0[1-9]|1[0-2])$')
     metric: Literal['temperature', 'precipitation', 'humidity', 'wind'] = 'temperature'
@@ -59,7 +59,7 @@ class Selection(BaseModel):
     level: Literal['monthly', 'seasonal', 'yearly'] = 'monthly'
     rolling: int = Field(default=12, ge=2, le=60)
     season: Literal['all', 'Зима', 'Весна', 'Літо', 'Осінь'] = 'all'
-    variables: list[Literal['temperature', 'precipitation', 'humidity', 'wind']] = Field(default_factory=lambda: list(METRICS), min_length=2, max_length=4)
+    variables: list[Literal['temperature', 'precipitation', 'humidity', 'wind']] = Field(default_factory=lambda: list(METRICS), min_length=1, max_length=4)
     transform: Literal['raw', 'deseasonalized'] = 'deseasonalized'
 
     @model_validator(mode='after')
@@ -134,6 +134,12 @@ def create_analytics_router(connect):
 
     def source_info():
         sources = []
+        path = ROOT/'samples/era5_2000_2025_all_regions.csv'
+        if path.exists():
+            sources.append(dict(id='era5', name='ECMWF ERA5 · набір за замовчуванням',
+                                source='ECMWF ERA5 / Open-Meteo', kind='point', start='2000-01', end='2025-12',
+                                retrieved_at='', variables=list(METRICS),
+                                locations=[dict(id=r, name=name) for r, name in REGIONS.items()]))
         if (ROOT/'samples/europe-weather-full.json.gz').exists():
             data = nasa()
             points = data['points']
@@ -156,6 +162,17 @@ def create_analytics_router(connect):
         return sources
 
     def load(source, location):
+        if source == 'era5':
+            from .time_series import local_history
+            path = ROOT/'samples/era5_2000_2025_all_regions.csv'
+            if not path.exists():
+                raise HTTPException(404, 'Локальний набір ERA5 відсутній; завантажте власний CSV')
+            rows = local_history(path.stat().st_mtime_ns).get(location)
+            if not rows:
+                raise HTTPException(400, 'Територію не знайдено в цьому наборі')
+            return rows, dict(source='ECMWF ERA5 / Open-Meteo', location=REGIONS[location],
+                              spatial_kind='Точка біля міста', retrieved_at='', source_url='https://open-meteo.com/',
+                              note='Попередньо підготовлений набір за замовчуванням; можна вибрати власний імпортований датасет. Значення точки, не площинне середнє області.')
         if source == 'nasa':
             data = nasa()
             city=city_samples(data['points']).get(location)
@@ -259,6 +276,19 @@ def create_analytics_router(connect):
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
         return dict(**result, meta=meta, unit=UNITS[s.metric], filters=s.model_dump())
+
+    @router.post('/decomposition')
+    def decomposition(s: Selection):
+        from .time_series import decompose
+        rows, meta = load(s.source, s.location)
+        lookup = {r['date']: r for r in rows}
+        selected = [lookup.get(month_label(ix), dict(date=month_label(ix), **{k: None for k in METRICS}))
+                    for ix in range(month_index(s.start), month_index(s.end)+1)]
+        try:
+            result = decompose(selected, s.metric)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        return dict(**result, meta=meta, filters=s.model_dump())
 
     @router.post('/compare')
     def compare(s: Comparison):

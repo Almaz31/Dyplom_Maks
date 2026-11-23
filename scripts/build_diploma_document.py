@@ -1,8 +1,6 @@
-"""Build the note from the approved title template; python-docx and PyMuPDF required."""
-from io import BytesIO
+"""Build the note from the approved title template; requires python-docx."""
 from pathlib import Path
 import re
-import fitz
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
@@ -65,14 +63,7 @@ header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
 field = OxmlElement('w:fldSimple')
 field.set(qn('w:instr'), 'PAGE')
 header._p.append(field)
-# Preserve the supplied two-sided form, which must be completed by hand.
-with fitz.open(requirements / 'ЗАВДАННЯ (1).pdf') as task:
-    for page in task:
-        document.add_page_break()
-        p = document.add_paragraph()
-        p.paragraph_format.first_line_indent = Cm(0)
-        p.paragraph_format.line_spacing = 1
-        p.add_run().add_picture(BytesIO(page.get_pixmap(dpi=150).tobytes('png')), height=Cm(24))
+# The task form is printed and inserted separately by the author.
 in_contents = False
 text = source.read_text(encoding='utf-8')
 # The title comes from the university template. Keep the abstract after the contents.

@@ -8,6 +8,7 @@ type Props = {
   catalogs: DisasterCatalog[];
   meta: Metadata | null;
   onOpenWeather: (id: string) => void;
+  onAnalyze: (dataset: Dataset) => void;
   onOpenCatalog: (id: string) => void;
   onSample: () => void;
   loadingSample: boolean;
@@ -18,6 +19,7 @@ export default function DatasetsPage({
   catalogs,
   meta,
   onOpenWeather,
+  onAnalyze,
   onOpenCatalog,
   onSample,
   loadingSample,
@@ -51,6 +53,10 @@ export default function DatasetsPage({
           </p>
         </div>
         <div className="dataset-row-actions">
+          <button className="secondary" onClick={() => onAnalyze(dataset)}>
+            Аналізувати
+            <ArrowRight size={16} />
+          </button>
           <button
             className="secondary"
             onClick={() => onOpenWeather(dataset.id)}
@@ -73,8 +79,9 @@ export default function DatasetsPage({
   return (
     <section className="datasets-page">
       <p className="page-description">
-        Завантажте погодний CSV або EM-DAT Excel кнопками вище. Оберіть готовий
-        набір, щоб почати дослідження.
+        Завантажте власний погодний CSV або каталог EM-DAT Excel. Кнопка
+        «Аналізувати» відкриває розрахунки для вибраного набору. ECMWF ERA5 —
+        готовий набір за замовчуванням.
       </p>
       <section className="catalog-section">
         <h2>Каталоги катастроф</h2>
