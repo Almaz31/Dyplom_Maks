@@ -193,3 +193,19 @@ npm run test:e2e
 ```
 
 API-документація: http://localhost:8001/docs.
+
+## Матеріали курсової
+
+- [Пояснювальна записка](docs/Пояснювальна%20записка.docx): практичні результати аналізу — підрозділ 2.13, опис застосунку з іконками технологій — 2.14.
+- [Додаток А — Скріншоти застосунку](docs/Додаток%20А%20—%20Скріншоти%20застосунку.docx): шість загальних оглядів із підписами, довгі екрани розділено на частини.
+- [Відтворюваний аналіз](docs/reproducible-analysis.md) і [його числовий результат](docs/reproducible-analysis.json).
+
+Для повторного створення документів установіть `scripts/requirements-docs.txt`, потім виконайте:
+
+```powershell
+.venv/Scripts/python.exe scripts/reproduce_analytics.py
+.venv/Scripts/python.exe scripts/build_diploma_document.py
+.venv/Scripts/python.exe scripts/build_coursework_appendix.py
+```
+
+Джерело основного документа — Markdown у `docs`; додаток будується зі збережених знімків `docs/ui-review`.

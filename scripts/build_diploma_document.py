@@ -98,6 +98,16 @@ for line in text.splitlines():
     display = re.fullmatch(r'\$\$(.*?)\$\$(?:\s*(\([\d.]+\)))?', line)
     if display:
         add_display(document, display.group(1), display.group(2))
+    elif re.fullmatch(r'!\[(.*?)\]\((.*?)\)', line):
+        match = re.fullmatch(r'!\[(.*?)\]\((.*?)\)', line)
+        p = document.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        p.paragraph_format.first_line_indent = Cm(0)
+        p.add_run().add_picture(str(source.parent / match.group(2)), width=Cm(1.4))
+        caption = document.add_paragraph(match.group(1))
+        caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        caption.paragraph_format.first_line_indent = Cm(0)
+        p.paragraph_format.keep_with_next = True
     elif line.startswith('# '):
         p = document.add_heading(line[2:], level=0)
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
