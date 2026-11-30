@@ -30,6 +30,10 @@ def equation(latex, display=False):
     result = math_transform()(mathml).getroot()
     if result.tag != qn('m:oMath'):
         raise ValueError(f'Expected an Office Math expression: {latex}')
+    for operator in result.iter(qn('m:nary')):
+        operand = operator.find(qn('m:e'))
+        if operand is None or len(operand) == 0:
+            raise ValueError(f'Empty operator operand; group the expression with braces: {latex}')
     for run in result.iter(qn('m:r')):
         text = ''.join(run.itertext())
         if re.fullmatch(r'(min|max|arg|corr|rank|MAE|RMSE|ARIMA|IQR|year|years|days|valid|expected|first|last|end|country|space|ref)', text):
