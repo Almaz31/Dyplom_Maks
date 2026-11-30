@@ -1,7 +1,9 @@
 """Build the note, including native Word equations; see requirements-docs.txt."""
 import argparse
+import os
 from pathlib import Path
 import re
+import subprocess
 
 from docx import Document
 from docx.enum.style import WD_STYLE_TYPE
@@ -134,7 +136,14 @@ math_font = OxmlElement('m:mathFont'); math_font.set(qn('m:val'), 'Cambria Math'
 math_properties.append(math_font)
 document.settings.element.append(math_properties)
 update = OxmlElement('w:updateFields')
-update.set(qn('w:val'), 'false')
+update.set(qn('w:val'), 'true')
 document.settings.element.append(update)
 document.save(target)
+if os.name == 'nt':
+    subprocess.run([
+        'powershell.exe', '-NoProfile', '-ExecutionPolicy', 'Bypass',
+        '-File', str(ROOT / 'scripts/update_word_fields.ps1'),
+        '-DocumentPath', str(target.resolve()),
+        '-AppendixPath', str(ROOT / 'docs/Додаток А — Скріншоти застосунку.docx'),
+    ], check=True)
 print(f'Document created successfully; {len(document.paragraphs)} paragraphs')

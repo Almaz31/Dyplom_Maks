@@ -38,14 +38,8 @@ footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
 field = OxmlElement('w:fldSimple')
 field.set(qn('w:instr'), 'PAGE')
 footer._p.append(field)
-doc.add_heading('ДОДАТОК А', 0).alignment = WD_ALIGN_PARAGRAPH.CENTER
-doc.add_heading('Загальні скриншоти вебзастосунку «Обрій»', 1)
-doc.add_paragraph('Додаток до курсової роботи «Статистика надзвичайних ситуацій».')
-doc.add_paragraph('Знімки взято зі збережених матеріалів docs/ui-review. Вони ілюструють загальну будову інтерфейсу; дати, лічильники та доступні джерела відповідають стану на момент створення знімків. Дата укладання додатка — 26.11.2026. Числові результати повторного аналізу наведено в підрозділі 2.13 пояснювальної записки.')
-doc.add_paragraph('Довгі екрани розділено на послідовні фрагменти без зміни масштабу їхніх даних. Кожна сторінка має підпис рисунка; позначення частин дозволяють відновити порядок перегляду.')
-manifest = ['# Додаток А. Загальні скриншоти вебзастосунку «Обрій»', '',
-            'Окремий Word-файл: [Додаток А — Скріншоти застосунку.docx](Додаток%20А%20—%20Скріншоти%20застосунку.docx).', '',
-            'Знімки з docs/ui-review; дата укладання 26.11.2026. Це збережені огляди інтерфейсу, а не нові знімки запуску.', '']
+doc.add_heading('ДОДАТОК А. Скриншоти застосунку', 1).alignment = WD_ALIGN_PARAGRAPH.CENTER
+manifest = ['# Додаток А. Скриншоти застосунку', '']
 for number, (name, title, description) in enumerate(screens, 1):
     source = DOCS / 'ui-review' / f'{name}.png'
     with Image.open(source) as im:
@@ -53,10 +47,8 @@ for number, (name, title, description) in enumerate(screens, 1):
         chunk_height = max(1, int(im.width * 19 / 16))
         count = (im.height + chunk_height - 1) // chunk_height
         for part in range(count):
-            doc.add_page_break()
-            p = doc.add_paragraph(title)
-            p.runs[0].bold = True
-            p.paragraph_format.keep_with_next = True
+            if number > 1 or part > 0:
+                doc.add_page_break()
             crop = im.crop((0, part * chunk_height, im.width, min((part + 1) * chunk_height, im.height)))
             target = PARTS / f'{name}-{part + 1}.png'
             crop.save(target)
@@ -69,10 +61,7 @@ for number, (name, title, description) in enumerate(screens, 1):
             caption.alignment = WD_ALIGN_PARAGRAPH.CENTER
             caption.paragraph_format.line_spacing = 1
             caption.runs[0].font.size = Pt(12)
-            p = doc.add_paragraph(description)
-            p.paragraph_format.line_spacing = 1
-            p.runs[0].font.size = Pt(12)
-    manifest += [f'## Рисунок А.{number} — {title}', '', description, '', f'![{title}](ui-review/{name}.png)', '']
+    manifest += [f'## Рисунок А.{number} — {title}', '', f'![{title}](ui-review/{name}.png)', '']
 doc.save(DOCS / 'Додаток А — Скріншоти застосунку.docx')
 (DOCS / 'Додаток А — Скріншоти застосунку.md').write_text('\n'.join(manifest), encoding='utf-8')
 print(f'Appendix created: {len(doc.inline_shapes)} image fragments, {len(screens)} figures')
