@@ -1,0 +1,20 @@
+[
+  {
+    "view": "climate",
+    "url": "http://127.0.0.1:8002/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=climate",
+    "charts": 3,
+    "capturedAt": "2026-12-09T14:55:05.202Z"
+  },
+  {
+    "view": "statistics",
+    "url": "http://127.0.0.1:8002/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=statistics",
+    "charts": 2,
+    "capturedAt": "2026-12-09T14:55:08.177Z"
+  },
+  {
+    "view": "forecast",
+    "url": "http://127.0.0.1:8002/?page=analytics&a_source=nasa&a_location=country%3AUKR&a_view=forecast",
+    "charts": 3,
+    "capturedAt": "2026-12-09T14:55:11.434Z"
+  }
+]
