@@ -1,0 +1,50 @@
+[
+  {
+    "family": "Oswald",
+    "weight": "400",
+    "file": "Oswald-400.ttf",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1_FvgUE.ttf"
+  },
+  {
+    "family": "Oswald",
+    "weight": "500",
+    "file": "Oswald-500.ttf",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs18NvgUE.ttf"
+  },
+  {
+    "family": "Oswald",
+    "weight": "600",
+    "file": "Oswald-600.ttf",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1y9ogUE.ttf"
+  },
+  {
+    "family": "Oswald",
+    "weight": "700",
+    "file": "Oswald-700.ttf",
+    "url": "https://fonts.gstatic.com/s/oswald/v57/TK3_WkUHHAIjg75cFRf3bXL8LICs1xZogUE.ttf"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": "400",
+    "file": "IBMPlexSans-400.ttf",
+    "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD6llzAA.ttf"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": "500",
+    "file": "IBMPlexSans-500.ttf",
+    "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSD2FlzAA.ttf"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": "600",
+    "file": "IBMPlexSans-600.ttf",
+    "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDNF5zAA.ttf"
+  },
+  {
+    "family": "IBM Plex Sans",
+    "weight": "700",
+    "file": "IBMPlexSans-700.ttf",
+    "url": "https://fonts.gstatic.com/s/ibmplexsans/v23/zYXGKVElMYYaJe8bpLHnCwDKr932-G7dytD-Dmu1swZSAXcomDVmadSDDV5zAA.ttf"
+  }
+]

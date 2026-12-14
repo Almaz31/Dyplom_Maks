@@ -1,0 +1,16 @@
+{
+  "pptx": {
+    "id": 36922,
+    "url": "https://api.presenton.ai/s/SAn-_03gj7dHCoAPzpJW1na2iMlDKbHI"
+  },
+  "pdf": {
+    "id": 36923,
+    "url": "https://api.presenton.ai/s/FSJscGP2gOND8uvN9_Zv5FlIhEcKmGGd"
+  },
+  "png": {
+    "id": 36924,
+    "url": "https://api.presenton.ai/s/lHGIKW0-FnQ2czuARg7eMYIT2CXQ4GMf"
+  },
+  "preview": "https://presenton.ai/presentation-preview?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiaHRtbC10by1hbnktcHJldmlldyIsImh0bWxfdG9fYW55X2NyZWF0aW9uIjozNjkyMiwiZXhwIjoxNzk3MzM0MjY2fQ.e1BuVnPUlgn7_47cll-Ww_EHAEXoGCVurNepjykVrqw",
+  "fonts": "Fonts used by the final HTML:\n- IBM Plex Sans\n  Source: Tailwind arbitrary font utility: font-[IBM Plex Sans]\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap\n- Oswald\n  Source: Tailwind arbitrary font utility: font-[Oswald]\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&amp;display=swap"
+}
