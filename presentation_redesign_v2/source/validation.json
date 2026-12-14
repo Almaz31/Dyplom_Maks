@@ -1,0 +1,20 @@
+{
+  "slides": 14,
+  "pdf_pages": 14,
+  "png_slides": 14,
+  "prototype_slides": 12,
+  "fonts": [
+    "Inter",
+    "Manrope"
+  ],
+  "chart_datasets_verified": 6,
+  "source_numbers": "exact match, no rounding before plotting",
+  "browser_geometry": "passed",
+  "speaker_notes": 14,
+  "previous_version": "unchanged",
+  "editable_text_shapes": 129,
+  "sha256": {
+    "Obriy_Master_Thesis_v2.pdf": "3e08283361805b09a4686425db1d1c398a3206aa05138342a355c1bbdb5630dd",
+    "Obriy_Master_Thesis_v2.pptx": "d97188e636d8c3e4128c5879c8f0bb5e7b48369b86d146992ff7b083115d0648"
+  }
+}

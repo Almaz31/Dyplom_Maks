@@ -1,0 +1,11 @@
+{
+  "url": "http://127.0.0.1:8002/?page=disasters&scope=world",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "deviceScaleFactor": 3,
+  "events": 6221,
+  "locations": 29864,
+  "notes": "Canvas buffers from the unchanged running application; transparency retained. No data or UI text edited."
+}

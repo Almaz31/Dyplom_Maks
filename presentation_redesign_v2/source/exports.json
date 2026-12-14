@@ -1,0 +1,16 @@
+{
+  "pptx": {
+    "id": 36916,
+    "url": "https://api.presenton.ai/s/RVMLqsQmXtXS_V1y8FNWePebF6R885pJ"
+  },
+  "pdf": {
+    "id": 36917,
+    "url": "https://api.presenton.ai/s/iZxs3Tx_eIXln3ubVlZSI58e4hNe3t7z"
+  },
+  "png": {
+    "id": 36918,
+    "url": "https://api.presenton.ai/s/jzpFiAEr4EJHSuqgF-X3-Q5ZF7v_zN-L"
+  },
+  "preview": "https://presenton.ai/presentation-preview?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiaHRtbC10by1hbnktcHJldmlldyIsImh0bWxfdG9fYW55X2NyZWF0aW9uIjozNjkxNiwiZXhwIjoxNzk3MzMzMjc1fQ.ClyFSxp01K7Go9Qt7pbF_1Qskdadl6IJ-NdvFTyN2oY",
+  "fonts": "Fonts used by the final HTML:\n- Inter\n  Source: Tailwind arbitrary font utility: font-[Inter]\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap\n- Manrope\n  Source: Tailwind arbitrary font utility: font-[Manrope]\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap\n  Source: Web font stylesheet (fonts.googleapis.com): https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"
+}
