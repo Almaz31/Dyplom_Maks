@@ -1,7 +1,7 @@
 import {chromium} from '../../frontend/node_modules/playwright/index.mjs';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-const [file,mode]=process.argv.slice(2),out=`presentation_redesign_v2/${mode==='concepts'?'concepts':mode==='export'?'final-render-updated':mode==='final'?'review-1':mode}`;
+const [file,mode]=process.argv.slice(2),out=`presentation_redesign_v2/${mode==='concepts'?'concepts':mode==='export'?'final-render-7min':mode==='final'?'review-1':mode}`;
 await mkdir(out,{recursive:true});
 const b=await chromium.launch(); const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:3});
 p.on('pageerror',e=>console.log('PAGEERROR',e.message));

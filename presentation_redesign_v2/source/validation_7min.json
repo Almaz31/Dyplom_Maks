@@ -1,0 +1,134 @@
+{
+  "slides": 13,
+  "fonts": [
+    "IBM Plex Sans",
+    "Oswald"
+  ],
+  "footer_text_elements": 0,
+  "chart_values": "identical to previous verified export",
+  "png_pixels": [
+    3840,
+    2160
+  ],
+  "sources_and_methods": "retained in speaker notes",
+  "photo_sources": [
+    {
+      "file": "flood-hd.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Kherson_after_the_destruction_of_Kakhovka_Hydroelectric_Power_Plant%2C_2023-06-07_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "source_page": "https://commons.wikimedia.org/wiki/File%3AKherson_after_the_destruction_of_Kakhovka_Hydroelectric_Power_Plant%2C_2023-06-07_%2801%29.jpg",
+      "pixels": [
+        1936,
+        1365
+      ],
+      "metadata": {
+        "DateTime": {
+          "value": "2023-06-08 12:00:43",
+          "source": "mediawiki-metadata",
+          "hidden": ""
+        },
+        "ObjectName": {
+          "value": "Kherson after the destruction of Kakhovka Hydroelectric Power Plant, 2023-06-07 (01)",
+          "source": "mediawiki-metadata"
+        },
+        "CommonsMetadataExtension": {
+          "value": 1.2,
+          "source": "extension",
+          "hidden": ""
+        },
+        "Categories": {
+          "value": "Kakhovka Dam breach|2023 in Kherson|Buildings in Ukraine photographed in 2023|Road signs in Kherson|Boats in Kherson|Apartment buildings in Kherson|Images from dsns.gov.ua",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "Assessments": {
+          "value": "",
+          "source": "commons-categories",
+          "hidden": ""
+        },
+        "ImageDescription": {
+          "value": "Kherson the next day after the <a href=\"https://en.wikipedia.org/wiki/destruction_of_the_Kakhovka_Dam\" class=\"extiw\" title=\"en:destruction of the Kakhovka Dam\">destruction of the Kakhovka Dam</a> on 6 June 2023.",
+          "source": "commons-desc-page"
+        },
+        "DateTimeOriginal": {
+          "value": "2023-06-07",
+          "source": "commons-desc-page"
+        },
+        "Credit": {
+          "value": "<a rel=\"nofollow\" class=\"external free\" href=\"https://www.facebook.com/photo/?fbid=651053723729187&amp;set=pcb.651102210391005\">https://www.facebook.com/photo/?fbid=651053723729187&amp;set=pcb.651102210391005</a> (<a rel=\"nofollow\" class=\"external text\" href=\"https://www.facebook.com/MNS.GOV.UA/posts/pfbid02qH6Lwq8zYpxcWGTej1GB1pEWBayifGm3FX7Tem5x3edveWKFCGSa3gRAtRfGKMuBl\">the whole post</a>)",
+          "source": "commons-desc-page"
+        },
+        "Artist": {
+          "value": "<a href=\"https://en.wikipedia.org/wiki/State_Emergency_Service_of_Ukraine\" class=\"extiw\" title=\"en:State Emergency Service of Ukraine\">State Emergency Service of Ukraine</a>",
+          "source": "commons-desc-page"
+        },
+        "LicenseShortName": {
+          "value": "CC BY 4.0",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "UsageTerms": {
+          "value": "Creative Commons Attribution 4.0",
+          "source": "commons-desc-page"
+        },
+        "AttributionRequired": {
+          "value": "true",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Attribution": {
+          "value": "<a rel=\"nofollow\" class=\"external text\" href=\"https://dsns.gov.ua\">Dsns.gov.ua</a>",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "LicenseUrl": {
+          "value": "https://creativecommons.org/licenses/by/4.0",
+          "source": "commons-desc-page"
+        },
+        "Copyrighted": {
+          "value": "True",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "Restrictions": {
+          "value": "",
+          "source": "commons-desc-page",
+          "hidden": ""
+        },
+        "License": {
+          "value": "cc-by-4.0",
+          "source": "commons-templates",
+          "hidden": ""
+        }
+      }
+    },
+    {
+      "file": "satellite-hd.jpg",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/151000/151622/ukrainecanals_oli2_2023169_lrg.jpg",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/canals-in-ukraine-are-drying-up-151622/",
+      "pixels": [
+        1248,
+        1040
+      ],
+      "metadata": {
+        "credit": "NASA Earth Observatory / Landsat 9 OLI-2; 2023-06-18"
+      }
+    },
+    {
+      "file": "satellite-before.jpg",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/151000/151622/ukrainecanal_oli2_2023137_lrg.jpg",
+      "source_page": "https://science.nasa.gov/earth/earth-observatory/canals-in-ukraine-are-drying-up-151622/",
+      "pixels": [
+        1248,
+        1040
+      ],
+      "metadata": {
+        "credit": "NASA Earth Observatory / Landsat 9 OLI-2; 2023-05-17"
+      }
+    }
+  ],
+  "sha256": {
+    "Obriy_Master_Thesis_7min.pdf": "08a997650ba9b33d952b5bd62e70acf0f47f87da948eb31ac638095299f242b4",
+    "Obriy_Master_Thesis_7min.pptx": "52573596af35cf366d89fa662a5f77876cc442aed423f9086f610a7d28aba980",
+    "preview_7min.png": "fae18d7f2574fabccd32446e4d59ccf431b9239da3bcadb5cd9bf583f28e3441"
+  }
+}
