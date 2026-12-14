@@ -1,0 +1,17 @@
+import {chromium} from '../../frontend/node_modules/playwright/index.mjs';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+const dir=process.argv[2]||'review-1';
+await mkdir('presentation_final/source/'+dir,{recursive:true});
+const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5});
+await p.goto(pathToFileURL(path.resolve('presentation_final/source/presentation.html')).href);
+await p.waitForFunction(()=>getComputedStyle(document.querySelector('section')).width==='1280px');
+await p.evaluate(()=>Promise.all([...document.images].map(i=>i.decode().catch(()=>{}))));
+await p.waitForTimeout(2000);
+const audit=await p.locator('section').evaluateAll(ss=>ss.map((s,i)=>({slide:i+1,width:s.clientWidth,height:s.clientHeight,overflow:s.scrollHeight>s.clientHeight,failedImages:[...s.querySelectorAll('img')].filter(i=>!i.naturalWidth).map(i=>i.src),outside:[...s.querySelectorAll('div,p,img')].filter(e=>{const r=e.getBoundingClientRect(),q=s.getBoundingClientRect();return r.bottom>q.bottom+2||r.right>q.right+2}).map(e=>e.textContent)})));
+for(let i=0;i<await p.locator('section').count();i++) await p.locator('section').nth(i).screenshot({path:`presentation_final/source/${dir}/${String(i+1).padStart(2,'0')}.png`});
+await writeFile(`presentation_final/source/${dir}/audit.json`,JSON.stringify(audit,null,2));
+console.log(JSON.stringify(audit.filter(a=>a.overflow||a.failedImages.length||a.outside.length)));
+await b.close();

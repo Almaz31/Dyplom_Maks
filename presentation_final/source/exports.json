@@ -1,0 +1,16 @@
+{
+  "pptx": {
+    "id": 36913,
+    "url": "https://api.presenton.ai/s/ij5MhkwAeUY4Vw7w8IQ6kZ0JfFs3sIqZ"
+  },
+  "pdf": {
+    "id": 36914,
+    "url": "https://api.presenton.ai/s/NAI8eYMmoO-nZsRzPjc87SWgA_9oWU_v"
+  },
+  "png": {
+    "id": 36915,
+    "url": "https://api.presenton.ai/s/nEIiR8Mkxd7JxY5pZRZNgUHssrSfZGxa"
+  },
+  "preview": "https://presenton.ai/presentation-preview?t=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0eXBlIjoiaHRtbC10by1hbnktcHJldmlldyIsImh0bWxfdG9fYW55X2NyZWF0aW9uIjozNjkxMywiZXhwIjoxNzk3MzMyMjY5fQ.RHP4J8Cos69DMBxtUap6rDkp2NZ1BpqNhNSEuA-BYJI",
+  "fonts": "Fonts used by the final HTML:\n- Arial\n  Source: Tailwind arbitrary font utility: font-[Arial]"
+}

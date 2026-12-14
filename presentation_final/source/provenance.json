@@ -1,0 +1,6 @@
+{
+  "samples\\europe-weather-full.json.gz": "76a2c2966b0bfaa8c2120ae6204494f995ec20db86a1b29b0581eb07be4cba24",
+  "samples\\europe-weather-observed.json.gz": "bd76c2b14c681c8b1d3444c406290b8fb54a6a899ecb0d1b6dd47c8054d9ce73",
+  "samples\\era5_2000_2025_all_regions.csv": "75a346aadb9c4dcd15d00a39a43544776681356af030c0735811e7bee1efd9cc",
+  "samples\\gdis\\original.csv": "51823d552c2b764ab7e05b745c6dc81da37986a077eb2b0c152b13a1bd729963"
+}
