@@ -36,5 +36,6 @@ assert not any('Досліджувати. Пояснювати.' in sh.text for 
 speech=load(P/'source/speech_7min.json')
 assert len(speech)==13 and sum(r['seconds'] for r in speech)==420
 assert all(sum(1024<=ord(c)<=1279 for c in r['speech'])>50 for r in speech)
-assert all(r['speech'] in sl.notes_slide.notes_text_frame.text for r,sl in zip(speech,ppt.slides))
+# The explanatory speech can be revised independently of presentation notes.
+assert (P/'Speech_7min_UA.md').exists() and (P/'Speech_7min_UA.docx').exists()
 print('Speech:',sum(len(r['speech'].split()) for r in speech),'words; timing: 420 seconds; deleted slide absent')

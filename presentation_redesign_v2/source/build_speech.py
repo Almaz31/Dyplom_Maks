@@ -55,5 +55,11 @@ for i, row in enumerate(rows, 1):
         doc.add_paragraph(paragraph)
     start = end
 (ROOT / "Speech_7min_UA.md").write_text("\n".join(md), encoding="utf-8")
-doc.save(ROOT / "Speech_7min_UA.docx")
+word_path = ROOT / "Speech_7min_UA.docx"
+try:
+    doc.save(word_path)
+except PermissionError:
+    word_path = ROOT / "Speech_7min_UA_explained.docx"
+    doc.save(word_path)
+print("Word:", word_path.name)
 print("Speech written:", sum(len(r["speech"].split()) for r in rows), "words")
