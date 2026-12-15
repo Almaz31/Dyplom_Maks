@@ -33,7 +33,10 @@ def rule(x,y,w,c='2DD4BF',h=1):return f'<div class="absolute left-[{x}px] top-[{
 def rect(x,y,w,h,c):return rule(x,y,w,c,h)
 def image(name,x,y,w,h,fit='contain',extra=''):
  return f'<img src="{asset(name)}" alt="{html.escape(name)}" class="absolute left-[{x}px] top-[{y}px] w-[{w}px] h-[{h}px] object-{fit} {extra}"/>'
-def label(s,x=48,y=36,c='2DD4BF',w=1120):return text(s.upper(),x,y,w,13,c,600,extra='tracking-[2.4px]')
+def label(s,x=48,y=36,c='2DD4BF',w=1120):
+ # Omit the upper slide captions; retain labels within charts and content.
+ if x==48 and y<=42:return ''
+ return text(s.upper(),x,y,w,13,c,600,extra='tracking-[2.4px]')
 def title(s,x=48,y=78,w=1160,size=48,c='F1F5F9'):return text(s,x,y,w,size,c,500,'Oswald',extra='tracking-[-0.3px]')
 def footer(n,s,dark=False):
  FOOTNOTES.append(s)
