@@ -1,0 +1,12 @@
+﻿import {chromium} from '../../frontend/node_modules/playwright/index.mjs';
+import {writeFile} from 'node:fs/promises';
+const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:2});
+await p.goto('http://127.0.0.1:8001/?page=disasters&scope=ukraine');
+await p.locator('.disaster-map-layout .map-panel').waitFor();
+await p.waitForTimeout(3000);
+console.log((await p.locator('.impact-grid').innerText()));
+console.log(await p.locator('.map-panel').innerText());
+await p.locator('.disaster-map-layout .map-panel').screenshot({path:'presentation_redesign_v2/assets/ukraine-disasters.png'});
+await writeFile('presentation_redesign_v2/source/ukraine-disasters-capture.json', JSON.stringify({url:p.url(),summary:await p.locator('.impact-grid').innerText(),map:await p.locator('.map-panel').innerText()},null,2));
+await b.close();

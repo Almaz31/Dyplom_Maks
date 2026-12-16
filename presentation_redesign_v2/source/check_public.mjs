@@ -1,0 +1,11 @@
+﻿import {chromium} from '../../frontend/node_modules/playwright/index.mjs';
+const browser=await chromium.launch();
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const failures=[];
+page.on('response',r=>{if(r.status()>=400) failures.push({url:r.url(),status:r.status()});});
+await page.goto('https://supply-bacon-locate-deaf.trycloudflare.com/?page=disasters&scope=ukraine');
+await page.locator('.disaster-map-layout .map-panel').waitFor({timeout:45000});
+await page.waitForTimeout(1500);
+console.log(JSON.stringify({url:page.url(),summary:await page.locator('.impact-grid').innerText(),failedResponses:failures},null,2));
+await page.screenshot({path:'presentation_redesign_v2/assets/public-site-check.png'});
+await browser.close();

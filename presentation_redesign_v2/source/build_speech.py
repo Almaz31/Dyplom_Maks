@@ -6,12 +6,12 @@ from docx import Document
 from docx.shared import Pt, Cm
 
 ROOT = Path(__file__).resolve().parents[1]
-rows = json.loads((ROOT / "source/speech_7min.json").read_text(encoding="utf-8"))
-assert len(rows) == 13 and sum(row["seconds"] for row in rows) == 420
+rows = json.loads((ROOT / "source/speech_12slides.json").read_text(encoding="utf-8"))
+assert len(rows) == 12 and sum(row["seconds"] for row in rows) == 375
 assert all(sum(1024 <= ord(c) <= 1279 for c in row["speech"]) > 50 for row in rows)
 lines = [
     "ОБРІЙ — ВІД ПОДІЇ ДО ДОКАЗУ",
-    "Текст виступу приблизно на 7 хвилин · 13 слайдів",
+    "Текст виступу приблизно на 6–7 хвилин · 12 слайдів",
     "Часові позначки — орієнтир. Перед виступом прочитайте текст уголос із таймером.",
     "Числа на слайдах можна показувати курсором; між слайдами робіть коротку паузу.",
     "",
@@ -24,7 +24,7 @@ for i, row in enumerate(rows, 1):
     start = end
 (ROOT / "Speech_7min_UA.txt").write_bytes(("\r\n".join(lines)).encode("utf-8-sig"))
 
-md = ["# Обрій — від події до доказу", "", "**Виступ приблизно на 7 хвилин · 13 слайдів**", "",
+md = ["# Обрій — від події до доказу", "", "**Виступ приблизно на 6–7 хвилин · 12 слайдів**", "",
       lines[2], "", lines[3], ""]
 doc = Document()
 section = doc.sections[0]
@@ -36,7 +36,7 @@ normal.font.size = Pt(12)
 normal.paragraph_format.line_spacing = 1.2
 normal.paragraph_format.space_after = Pt(8)
 doc.add_heading("Обрій — від події до доказу", 0)
-doc.add_paragraph("Виступ приблизно на 7 хвилин · 13 слайдів", "Subtitle")
+doc.add_paragraph("Виступ приблизно на 6–7 хвилин · 12 слайдів", "Subtitle")
 doc.add_paragraph(lines[2])
 doc.add_paragraph(lines[3])
 start = 0

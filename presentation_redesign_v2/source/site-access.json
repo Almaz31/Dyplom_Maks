@@ -1,0 +1,6 @@
+{
+  "url": "https://supply-bacon-locate-deaf.trycloudflare.com",
+  "status": "Public HTTPS: root HTTP 200 and /api/health ok verified",
+  "qr": "assets/site-qr.png",
+  "public_tunnel": "Active existing cloudflared tunnel; keep this computer and tunnel running"
+}
